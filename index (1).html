@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colorado Family Trip 🏔️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--snow:#f5f3ef;--pine:#1e3a2f;--rust:#b85c38;--gold:#d4a843;--mist:#dde3dd;--dark:#141a13}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--snow);color:var(--dark);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.6}
+button{cursor:pointer;font-family:'DM Sans',sans-serif;border:none}
+button:focus{outline:none}
+
+.topbar{position:sticky;top:0;z-index:100;background:var(--dark);display:flex;justify-content:space-between;align-items:center;padding:10px 16px;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab-btn{padding:6px 11px;border-radius:20px;font-size:11px;font-weight:500;white-space:nowrap;transition:all .2s;background:rgba(255,255,255,.08);color:rgba(255,255,255,.45)}
+.tab-btn.active{background:var(--gold);color:var(--dark)}
+.lang-toggle{display:flex;background:rgba(255,255,255,.08);border-radius:20px;padding:2px;border:1px solid rgba(255,255,255,.12);flex-shrink:0}
+.lang-btn{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:500;transition:all .2s;background:transparent;color:rgba(255,255,255,.4)}
+.lang-btn.active{background:var(--gold);color:var(--dark)}
+
+header{background:var(--pine);text-align:center;padding:56px 24px 64px;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E")}
+.subtitle{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:500;position:relative}
+h1{font-family:'Playfair Display',serif;font-size:clamp(36px,8vw,60px);font-weight:900;color:white;line-height:1.05;margin-bottom:16px;position:relative}
+.header-dates{font-size:14px;color:rgba(255,255,255,.55);letter-spacing:1px;position:relative}
+
+main{max-width:740px;margin:0 auto;padding:0 20px 80px}
+
+.day-card{margin-top:44px;border-left:3px solid var(--mist);padding-left:24px;position:relative}
+.day-dot{position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--gold);border:2px solid var(--snow);box-shadow:0 0 0 2px var(--gold)}
+.day-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--rust);font-weight:500;margin-bottom:4px}
+.day-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--pine);margin-bottom:16px;line-height:1.2}
+
+.block{background:white;border-radius:12px;padding:16px 18px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.block.brew{background:linear-gradient(135deg,var(--pine),#2d5444)}
+.block.treat{background:linear-gradient(135deg,#b85c38,#c96b3f)}
+.block.birthday{background:linear-gradient(135deg,#1e3a2f,#2d5444);border:1px solid var(--gold)}
+.block.vote-block{background:#1a2e1a;border:1px solid rgba(212,168,67,.3)}
+.block-header{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.block-icon{font-size:17px}
+.block-title{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:500;color:var(--pine)}
+.brew .block-title,.treat .block-title,.birthday .block-title,.vote-block .block-title{color:rgba(255,255,255,.75)}
+.brew .block-title{color:var(--gold)}
+
+.item-row{font-size:13px;color:#444;padding:5px 0;display:flex;gap:8px;align-items:center;line-height:1.5;border-bottom:1px solid rgba(0,0,0,.04)}
+.item-row:last-child{border-bottom:none}
+.brew .item-row,.treat .item-row,.birthday .item-row,.vote-block .item-row{color:rgba(255,255,255,.85);border-bottom-color:rgba(255,255,255,.08)}
+.item-dash{color:var(--gold);flex-shrink:0}
+.item-text{flex:1}
+
+/* MAP LINK */
+.map-link{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:500;color:var(--gold);text-decoration:none;white-space:nowrap;flex-shrink:0;padding:2px 7px;border-radius:10px;background:rgba(212,168,67,.15);transition:background .2s}
+.map-link:hover{background:rgba(212,168,67,.3)}
+.dark-map{background:rgba(212,168,67,.2)}
+.dark-map:hover{background:rgba(212,168,67,.35)}
+
+/* VOTE BTN */
+.vote-wrap{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.vote-btn{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:500;transition:all .2s;background:rgba(255,255,255,.15);color:rgba(255,255,255,.7)}
+.vote-btn.voted{background:var(--gold);color:var(--dark)}
+.vote-count{font-size:12px;font-weight:600}
+
+/* STAR RATING */
+.stars-row{display:flex;align-items:center;gap:3px}
+.star{font-size:18px;cursor:pointer;transition:transform .1s;color:#ccc;user-select:none}
+.star:hover,.star.on{color:var(--gold)}
+.star:hover{transform:scale(1.2)}
+.rating-section{margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.07)}
+.rating-avg{display:flex;align-items:center;gap:6px;font-size:13px;color:#555;margin-bottom:6px}
+.rating-avg .star-display{color:var(--gold);font-size:14px}
+.comment-box{width:100%;border:1px solid var(--mist);border-radius:8px;padding:8px 10px;font-size:13px;font-family:'DM Sans',sans-serif;resize:none;margin-top:6px;color:var(--dark)}
+.comment-box:focus{outline:none;border-color:var(--gold)}
+.submit-btn{margin-top:6px;padding:5px 14px;border-radius:20px;background:var(--pine);color:white;font-size:12px;font-weight:500;transition:background .2s}
+.submit-btn:hover{background:var(--gold);color:var(--dark)}
+.reviews-list{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.review-item{background:var(--snow);border-radius:8px;padding:8px 10px}
+.review-top{display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.review-name{font-size:12px;font-weight:500;color:var(--pine)}
+.review-stars{font-size:12px;color:var(--gold)}
+.review-text{font-size:12px;color:#555}
+.show-rating-btn{font-size:11px;color:var(--rust);background:none;padding:2px 0;margin-top:4px;font-weight:500}
+
+/* ACTIVITY CARDS (vote tab) */
+.act-card{background:white;border-radius:12px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.act-card.closed{opacity:.55;background:#f9f9f9;border:1px solid #ebebeb}
+.act-name{font-size:14px;font-weight:500;color:var(--pine)}
+.act-desc{font-size:13px;color:#555;margin-top:4px;line-height:1.55}
+.act-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.act-time{font-size:12px;color:var(--rust);font-weight:500}
+.act-price{font-size:12px;color:#555}
+.act-note{font-size:12px;color:var(--rust);font-style:italic;margin-top:4px}
+.closed-badge{font-size:10px;background:#dc2626;color:white;padding:2px 7px;border-radius:4px;text-transform:uppercase;font-weight:600;letter-spacing:1px}
+.act-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+
+/* LEADERBOARD */
+.lb-section{margin-top:28px}
+.lb-title{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--rust);font-weight:500;margin-bottom:12px;padding-left:4px}
+.lb-card{background:white;border-radius:12px;padding:14px 16px;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,.06);display:flex;align-items:center;gap:12px}
+.lb-rank{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--mist);min-width:32px;text-align:center}
+.lb-rank.top1{color:var(--gold)}
+.lb-rank.top2{color:#aaa}
+.lb-rank.top3{color:#cd7f32}
+.lb-info{flex:1}
+.lb-name{font-size:14px;font-weight:500;color:var(--pine)}
+.lb-stars{color:var(--gold);font-size:13px}
+.lb-count{font-size:12px;color:#999}
+.lb-top-comment{font-size:12px;color:#666;font-style:italic;margin-top:2px}
+.empty-lb{text-align:center;padding:40px 20px;color:#aaa;font-size:14px}
+
+footer{text-align:center;padding:40px 20px;background:var(--pine)}
+footer strong{color:var(--gold);font-family:'Playfair Display',serif;font-size:18px;display:block;margin-bottom:8px}
+footer span{color:rgba(255,255,255,.5);font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('itin')" id="tab-itin" data-es="📋 Itinerario" data-en="📋 Itinerary">📋 Itinerario</button>
+    <button class="tab-btn" onclick="showTab('vote')" id="tab-vote" data-es="🗳️ Actividades" data-en="🗳️ Activities">🗳️ Actividades</button>
+    <button class="tab-btn" onclick="showTab('rank')" id="tab-rank" data-es="🏆 Ranking" data-en="🏆 Ranking">🏆 Ranking</button>
+  </div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('es')">ES</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+</div>
+
+<header>
+  <p class="subtitle" data-es="Familia Completa · Enero–Febrero 2026" data-en="Full Family · January–February 2026">Familia Completa · Enero–Febrero 2026</p>
+  <h1>Colorado<br>Family Trip 🏔️</h1>
+  <p class="header-dates" data-es="Viernes 27 de Enero — Viernes 3 de Febrero" data-en="Friday January 27 — Friday February 3">Viernes 27 de Enero — Viernes 3 de Febrero</p>
+  <svg class="mountain-svg" viewBox="0 0 800 56" preserveAspectRatio="none">
+    <polygon points="0,56 0,42 80,8 160,32 240,4 320,28 400,0 480,26 560,6 640,30 720,10 800,36 800,56" fill="#f5f3ef"/>
+  </svg>
+</header>
+
+<main>
+<div id="tab-itin-content"></div>
+<div id="tab-vote-content" style="display:none"></div>
+<div id="tab-rank-content" style="display:none"></div>
+</main>
+
+<footer>
+  <strong>🏔️ Colorado Family Trip 2026</strong>
+  <span data-es="Enero 27 – Febrero 3 · Breckenridge, Colorado" data-en="January 27 – February 3 · Breckenridge, Colorado">Enero 27 – Febrero 3 · Breckenridge, Colorado</span>
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+import { getDatabase, ref, set, get, onValue, push } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD6WXfvLCkReZTmtiDtFHJUsmRlbsYeeQY",
+  authDomain: "colorado-trip-adbb0.firebaseapp.com",
+  databaseURL: "https://colorado-trip-adbb0-default-rtdb.firebaseio.com",
+  projectId: "colorado-trip-adbb0",
+  storageBucket: "colorado-trip-adbb0.firebasestorage.app",
+  messagingSenderId: "240268125981",
+  appId: "1:240268125981:web:9ea1e67968ebba9cace3f4"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+// ── USER ID ───────────────────────────────────────────────────────────────────
+let userId = localStorage.getItem('ct_uid');
+if (!userId) { userId = 'u_' + Math.random().toString(36).slice(2,9); localStorage.setItem('ct_uid', userId); }
+
+let currentLang = 'es';
+
+// ── MAPS HELPER ───────────────────────────────────────────────────────────────
+function mapsUrl(query) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`; }
+function mapLink(query, label, dark=false) {
+  return `<a class="map-link${dark?' dark-map':''}" href="${mapsUrl(query)}" target="_blank">📍 ${label||'Maps'}</a>`;
+}
+
+// ── LANGUAGE ──────────────────────────────────────────────────────────────────
+window.setLang = function(l) {
+  currentLang = l;
+  document.querySelectorAll('[data-es]').forEach(el => {
+    el.textContent = l === 'es' ? el.dataset.es : el.dataset.en;
+  });
+  document.querySelectorAll('.lang-btn').forEach((b,i) => b.classList.toggle('active', i===(l==='es'?0:1)));
+  buildItin(); buildVote(); buildRank();
+};
+
+// ── TABS ──────────────────────────────────────────────────────────────────────
+window.showTab = function(t) {
+  ['itin','vote','rank'].forEach(id => {
+    document.getElementById('tab-'+id+'-content').style.display = id===t ? '' : 'none';
+    document.getElementById('tab-'+id).classList.toggle('active', id===t);
+  });
+  if (t==='rank') buildRank();
+};
+
+// ── VOTE SYSTEM ───────────────────────────────────────────────────────────────
+const voteCounts = {};
+const userVotes  = {};
+
+function listenVotes(id) {
+  onValue(ref(db, `votes/${id}/count`), snap => {
+    voteCounts[id] = snap.val() || 0;
+    document.querySelectorAll(`.vbtn-${id}`).forEach(el => updateVoteBtn(el, id));
+  });
+  onValue(ref(db, `votes/${id}/users/${userId}`), snap => {
+    userVotes[id] = !!snap.val();
+    document.querySelectorAll(`.vbtn-${id}`).forEach(el => updateVoteBtn(el, id));
+  });
+}
+
+function updateVoteBtn(btn, id) {
+  const v = userVotes[id];
+  const c = voteCounts[id] || 0;
+  btn.className = `vote-btn vbtn-${id}${v?' voted':''}`;
+  btn.innerHTML = `👍 ${c > 0 ? `<span class="vote-count">${c}</span>` : ''} ${v ? (currentLang==='es'?'Votado':'Voted') : (currentLang==='es'?'Votar':'Vote')}`;
+}
+
+window.toggleVote = async function(id) {
+  const cur = userVotes[id];
+  const newVal = !cur;
+  const curCount = voteCounts[id] || 0;
+  await set(ref(db, `votes/${id}/users/${userId}`), newVal || null);
+  await set(ref(db, `votes/${id}/count`), Math.max(0, curCount + (newVal ? 1 : -1)));
+};
+
+function voteBtn(id, dark=false) {
+  listenVotes(id);
+  const v = userVotes[id]; const c = voteCounts[id]||0;
+  return `<button class="vote-btn vbtn-${id}${v?' voted':''}" onclick="toggleVote('${id}')">👍 ${c>0?`<span class="vote-count">${c}</span>`:''} ${v?(currentLang==='es'?'Votado':'Voted'):(currentLang==='es'?'Votar':'Vote')}</button>`;
+}
+
+// ── RATING SYSTEM ─────────────────────────────────────────────────────────────
+const ratingData = {};
+
+function listenRatings(id) {
+  onValue(ref(db, `ratings/${id}`), snap => {
+    ratingData[id] = snap.val() || {};
+    document.querySelectorAll(`.rating-section-${id}`).forEach(el => renderRatingSection(el, id));
+    if (document.getElementById('tab-rank-content').style.display !== 'none') buildRank();
+  });
+}
+
+function renderRatingSection(container, id) {
+  const data = ratingData[id] || {};
+  const reviews = Object.values(data);
+  const myReview = data[userId];
+  const avg = reviews.length ? (reviews.reduce((s,r) => s+(r.stars||0), 0) / reviews.length).toFixed(1) : null;
+  const l = currentLang;
+
+  let html = `<div class="rating-section">`;
+  if (avg) {
+    html += `<div class="rating-avg"><span class="star-display">${'★'.repeat(Math.round(avg))}${'☆'.repeat(5-Math.round(avg))}</span> <strong>${avg}</strong> <span style="color:#999">(${reviews.length} ${l==='es'?'reseña':'review'}${reviews.length!==1?'s':''})</span></div>`;
+  }
+  html += `<div class="stars-row" id="stars-${id}">`;
+  for (let s=1;s<=5;s++) html += `<span class="star${myReview&&myReview.stars>=s?' on':''}" onclick="setStar('${id}',${s})">★</span>`;
+  html += `</div>`;
+  html += `<textarea class="comment-box" id="comment-${id}" rows="2" placeholder="${l==='es'?'Deja un comentario...':'Leave a comment...'}">${myReview?myReview.comment:''}</textarea>`;
+  html += `<button class="submit-btn" onclick="submitRating('${id}')">${l==='es'?'Guardar reseña':'Save review'}</button>`;
+
+  if (reviews.length) {
+    html += `<div class="reviews-list">`;
+    reviews.slice(-3).reverse().forEach(r => {
+      html += `<div class="review-item"><div class="review-top"><span class="review-stars">${'★'.repeat(r.stars||0)}</span><span class="review-name">${r.name||'Anónimo'}</span></div>${r.comment?`<p class="review-text">"${r.comment}"</p>`:''}`;
+      html += `</div>`;
+    });
+    html += `</div>`;
+  }
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+window.pendingStars = {};
+window.setStar = function(id, s) {
+  window.pendingStars[id] = s;
+  document.querySelectorAll(`#stars-${id} .star`).forEach((el,i) => el.classList.toggle('on', i<s));
+};
+
+window.submitRating = async function(id) {
+  const stars = window.pendingStars[id] || (ratingData[id]?.[userId]?.stars || 0);
+  if (!stars) { alert(currentLang==='es'?'Selecciona las estrellas primero':'Select stars first'); return; }
+  const comment = (document.getElementById(`comment-${id}`)?.value || '').trim();
+  const name = localStorage.getItem('ct_name') || prompt(currentLang==='es'?'Tu nombre para la reseña:':'Your name for the review:') || 'Anónimo';
+  localStorage.setItem('ct_name', name);
+  await set(ref(db, `ratings/${id}/${userId}`), { stars, comment, name, ts: Date.now() });
+};
+
+function ratingWidget(id, name) {
+  listenRatings(id);
+  return `<div class="rating-section-${id}" data-id="${id}" data-name="${name}"></div>`;
+}
+
+// ── RATABLE PLACES ────────────────────────────────────────────────────────────
+const RATABLES = [
+  // Restaurants
+  { id:'downstairs_erics', name:{ es:"Downstairs at Eric's", en:"Downstairs at Eric's" }, cat:{ es:'Restaurante', en:'Restaurant' }, map:"Downstairs at Eric's Breckenridge CO" },
+  { id:'happy_cooker', name:{ es:'Happy Cooker Restaurant', en:'Happy Cooker Restaurant' }, cat:{ es:'Restaurante', en:'Restaurant' }, map:'Happy Cooker Restaurant Georgetown CO' },
+  { id:'cherry_cricket', name:{ es:'Cherry Cricket Denver', en:'Cherry Cricket Denver' }, cat:{ es:'Restaurante', en:'Restaurant' }, map:'Cherry Cricket Denver CO' },
+  { id:'happy_camper_den', name:{ es:'Happy Camper Denver', en:'Happy Camper Denver' }, cat:{ es:'Restaurante', en:'Restaurant' }, map:'Happy Camper LoHi Denver CO' },
+  { id:'flip_side', name:{ es:'Flip Side Breckenridge', en:'Flip Side Breckenridge' }, cat:{ es:'Restaurante', en:'Restaurant' }, map:'Flip Side Breckenridge CO' },
+  { id:'empire_burger', name:{ es:'Empire Burger Breckenridge', en:'Empire Burger Breckenridge' }, cat:{ es:'Restaurante', en:'Restaurant' }, map:'Empire Burger Breckenridge CO' },
+  { id:'mi_casa', name:{ es:'Mi Casa Mexican Restaurant', en:'Mi Casa Mexican Restaurant' }, cat:{ es:'Restaurante', en:'Restaurant' }, map:'Mi Casa Mexican Restaurant Breckenridge CO' },
+  { id:'pug_ryans', name:{ es:"Pug Ryan's Brewery Dillon", en:"Pug Ryan's Brewery Dillon" }, cat:{ es:'Cervecería', en:'Brewery' }, map:"Pug Ryan's Brewery Dillon CO" },
+  { id:'outer_range', name:{ es:'Outer Range Brewing Frisco', en:'Outer Range Brewing Frisco' }, cat:{ es:'Cervecería', en:'Brewery' }, map:'Outer Range Brewing Frisco CO' },
+  { id:'broken_compass', name:{ es:'Broken Compass Brewing', en:'Broken Compass Brewing' }, cat:{ es:'Cervecería', en:'Brewery' }, map:'Broken Compass Brewing Breckenridge CO' },
+  { id:'cabin_creek', name:{ es:'Cabin Creek Brewing Georgetown', en:'Cabin Creek Brewing Georgetown' }, cat:{ es:'Cervecería', en:'Brewery' }, map:'Cabin Creek Brewing Georgetown CO' },
+  { id:'breck_distillery', name:{ es:'Breckenridge Distillery', en:'Breckenridge Distillery' }, cat:{ es:'Destilería', en:'Distillery' }, map:'Breckenridge Distillery CO' },
+  { id:'flyteco', name:{ es:'FlyteCo Tower Denver', en:'FlyteCo Tower Denver' }, cat:{ es:'Cervecería', en:'Brewery' }, map:'FlyteCo Tower Denver CO' },
+  // Activities
+  { id:'geo_railroad_r', name:{ es:'Georgetown Loop Railroad', en:'Georgetown Loop Railroad' }, cat:{ es:'Actividad', en:'Activity' }, map:'Georgetown Loop Railroad Georgetown CO' },
+  { id:'gold_mine_r', name:{ es:'Capitol Prize Gold Mine Tour', en:'Capitol Prize Gold Mine Tour' }, cat:{ es:'Actividad', en:'Activity' }, map:'Capitol Prize Gold Mine Georgetown CO' },
+  { id:'copper_tubing', name:{ es:'Tubing Hill Copper Mountain', en:'Tubing Hill Copper Mountain' }, cat:{ es:'Actividad', en:'Activity' }, map:'Copper Mountain Resort CO' },
+  { id:'aquarium_r', name:{ es:'Downtown Aquarium Denver', en:'Downtown Aquarium Denver' }, cat:{ es:'Actividad', en:'Activity' }, map:'Downtown Aquarium Denver CO' },
+  { id:'breck_ice_arena_r', name:{ es:'Stephen C. West Ice Arena', en:'Stephen C. West Ice Arena' }, cat:{ es:'Actividad', en:'Activity' }, map:'Stephen C West Ice Arena Breckenridge CO' },
+];
+
+// ── ITINERARY DATA ────────────────────────────────────────────────────────────
+const ITIN = [
+  { label:{es:'Día 1 · Viernes 27',en:'Day 1 · Friday Jan 27'}, title:{es:'Llegada a Denver ✈️',en:'Arrival in Denver ✈️'}, blocks:[
+    { icon:'🍳', title:{es:'Desayuno en Denver — ¡Voten!',en:'Breakfast in Denver — Vote!'}, vote:true, items:[
+      { es:'🥐 Bánh & Butter Bakery Café — croissant egg, ham & cheese con aioli de ajo. Votado mejor breakfast sandwich de Denver 2025. En Aurora, justo saliendo del aeropuerto.', en:'🥐 Bánh & Butter Bakery Café — everything croissant, ham, egg & cheese, garlic aioli. Voted Best Breakfast Sandwich in Denver 2025. In Aurora, right near the airport.', vid:'banh_butter', map:'Bánh and Butter Bakery Café Aurora CO' },
+      { es:"🥞 Snooze A.M. Eatery — pancakes creativos de temporada, bloody marys y ambiente animado", en:"🥞 Snooze A.M. Eatery — creative seasonal pancakes, bloody marys and a lively atmosphere", vid:'snooze', map:'Snooze AM Eatery Denver CO' },
+      { es:"🍳 Sam's No. 3 — diner clásico americano desde 1927, 100+ platillos, perfecto para grupos", en:"🍳 Sam's No. 3 — classic American diner since 1927, 100+ dishes, great for large groups", vid:'sams_no3', map:"Sam's No 3 Denver CO" },
+      { es:'🧇 Denver Biscuit Company — biscuits gigantes con huevo, tocino y gravy. Una institución', en:'🧇 Denver Biscuit Company — giant biscuits with egg, bacon and gravy. A Denver institution', vid:'denver_biscuit', map:'Denver Biscuit Company CO' },
+    ]},
+    { icon:'🛍️', title:{es:'Ruta a la Casa',en:'Road to the House'}, items:[
+      { es:'Denver → Silverthorne (1h30) — Outlets at Silverthorne / Target', en:'Denver → Silverthorne (1h30) — Outlets at Silverthorne / Target', map:'Outlets at Silverthorne CO' },
+      { es:'Silverthorne → Frisco (10min) — Walmart Supercenter para el súper', en:'Silverthorne → Frisco (10min) — Walmart Supercenter for groceries', map:'Walmart Supercenter Frisco CO' },
+      { es:'Frisco → Casa (20min) — 4:00pm Check-in', en:'Frisco → House (20min) — 4:00pm Check-in' },
+    ]},
+    { icon:'🍺', title:{es:'Cervecerías en Ruta',en:'Breweries En Route'}, brew:true, items:[
+      { es:'Outer Range Brewing (Frisco) — mejores IPAs hazy del estado', en:'Outer Range Brewing (Frisco) — best hazy IPAs in the state', map:'Outer Range Brewing Frisco CO', rate:'outer_range' },
+      { es:'Highside Brewing (Frisco) — terraza en el techo, 15 cervezas en grifo', en:'Highside Brewing (Frisco) — rooftop deck, 15 beers on tap', map:'Highside Brewing Frisco CO' },
+      { es:'Dillon Dam Brewery (Dillon) — uno de los brewpubs más grandes de las Rockies', en:'Dillon Dam Brewery (Dillon) — one of the largest brewpubs in the Rockies', map:'Dillon Dam Brewery Dillon CO' },
+    ]},
+    { icon:'🏠', title:{es:'Noche en Casa',en:'Night at Home'}, items:[{es:'Llegamos a acomodar. Cena en casa.',en:'Settling in. Dinner at home.'}] },
+  ]},
+
+  { label:{es:'Día 2 · Sábado 28',en:'Day 2 · Saturday Jan 28'}, title:{es:'¡Todos Juntos! 🎉',en:'Everyone Together! 🎉'}, blocks:[
+    { icon:'🌄', title:{es:'Mañana',en:'Morning'}, items:[
+      { es:'Desayuno en casa', en:'Breakfast at home' },
+      { es:'Paseo por Main Street Breckenridge', en:'Walk along Main Street Breckenridge', map:'Main Street Breckenridge CO' },
+      { es:'Crepes A La Cart — crepes para llevar', en:'Crepes A La Cart — to-go crepes', map:'Crepes A La Cart Breckenridge CO' },
+      { es:'10:00am — Aterrizan los Gregoires', en:'10:00am — The Gregoires land' },
+    ]},
+    { icon:'🔥', title:{es:'Tarde',en:'Afternoon'}, items:[
+      { es:'¡Todos juntos por fin! 🎉', en:'Everyone together at last! 🎉' },
+      { es:'Algo en la churrasquera — almuerzo en casa', en:'Something on the grill — lunch at the house' },
+      { es:'Jacuzzi y juegos en casa', en:'Hot tub and games at the house' },
+    ]},
+    { icon:'🍕', title:{es:'Cena — Nuestra Invitación 🙌',en:'Dinner — Our Treat 🙌'}, treat:true, items:[
+      { es:"Downstairs at Eric's — pizza, 25+ juegos de arcade, foto booth y cervezas artesanales. Va por nuestra cuenta.", en:"Downstairs at Eric's — pizza, 25+ arcade games, photo booth and Colorado craft beer. This one's on us.", map:"Downstairs at Eric's Breckenridge CO", rate:'downstairs_erics' },
+    ]},
+    { icon:'🍺', title:{es:'Cervecerías en Breckenridge',en:'Breweries in Breckenridge'}, brew:true, items:[
+      { es:'Broken Compass Brewing — el más cercano al Airbnb, favorito local, trivia nights', en:'Broken Compass Brewing — closest to the Airbnb, local favorite, trivia nights', map:'Broken Compass Brewing Breckenridge CO', rate:'broken_compass' },
+      { es:'Breckenridge Brewery & Pub — la más antigua (1990), 11 cervezas en grifo', en:'Breckenridge Brewery & Pub — the oldest (1990), 11 beers on tap', map:'Breckenridge Brewery Pub CO' },
+      { es:'Breckenridge Distillery — la destilería más alta del mundo, cócteles de autor', en:"Breckenridge Distillery — world's highest distillery, craft cocktails", map:'Breckenridge Distillery CO', rate:'breck_distillery' },
+      { es:"Cecilia's — 2x1 martinis hasta las 9pm, nightclub con pista de baile", en:"Cecilia's — 2-for-1 martinis until 9pm, nightclub with dance floor", map:"Cecilia's Martini Bar Breckenridge CO" },
+    ]},
+  ]},
+
+  { label:{es:'Día 3 · Domingo 29',en:'Day 3 · Sunday Jan 29'}, title:{es:'Georgetown 🚂',en:'Georgetown 🚂'}, blocks:[
+    { icon:'⛪', title:{es:'Mañana',en:'Morning'}, items:[
+      { es:'Desayuno en casa', en:'Breakfast at home' },
+      { es:'10:00am — Misa en St. Mary Catholic Church', en:'10:00am — Mass at St. Mary Catholic Church', map:'St Mary Catholic Church Breckenridge CO' },
+      { es:'Breckenridge → Georgetown (1h15)', en:'Breckenridge → Georgetown (1h15)' },
+    ]},
+    { icon:'🗳️', title:{es:'Actividades en Georgetown — Voten',en:'Georgetown Activities — Vote'}, vote:true, items:[
+      { es:'🐰 Georgetown Loop Railroad — Bunny Train. 11:25am · 1pm · 2:25pm. Adulto $39.22 · Niño $33.92. Sin carriolas.', en:'🐰 Georgetown Loop Railroad — Bunny Train. 11:25am · 1pm · 2:25pm. Adult $39.22 · Child $33.92. No strollers.', vid:'geo_railroad', map:'Georgetown Loop Railroad Georgetown CO' },
+      { es:'⛏️ Capitol Prize Gold Mine Tour — 60 min. 11am · 1pm. Adulto $30 · Niño $20. ⚠️ Cerrado lunes y martes', en:'⛏️ Capitol Prize Gold Mine Tour — 60 min. 11am · 1pm. Adult $30 · Child $20. ⚠️ Closed Mon & Tue', vid:'gold_mine', map:'Capitol Prize Gold Mine Georgetown CO' },
+      { es:'🌳 City Park Denver — lago, senderos y área de juegos. Gratis', en:'🌳 City Park Denver — lake, trails and playground. Free', vid:'city_park_sun', map:'City Park Denver CO' },
+    ]},
+    { icon:'🥪', title:{es:'Almuerzo en Georgetown',en:'Lunch in Georgetown'}, items:[
+      { es:'Happy Cooker Restaurant — sopas caseras y pie de manzana', en:'Happy Cooker Restaurant — homemade soups and apple pie', map:'Happy Cooker Restaurant Georgetown CO', rate:'happy_cooker' },
+      { es:'Cabin Creek Brewing — en el lago, pizzas Detroit style, burgers, vistas a la montaña', en:'Cabin Creek Brewing — lakeside, Detroit style pizza, burgers, mountain views', map:'Cabin Creek Brewing Georgetown CO', rate:'cabin_creek' },
+    ]},
+    { icon:'🍺', title:{es:'Cervecerías — A pasos del tren',en:'Breweries — Steps from the Train'}, brew:true, items:[
+      { es:'Cabin Creek Brewing — a menos de 5 min a pie de la estación. Votada mejor nueva cervecería de Colorado 2020', en:'Cabin Creek Brewing — less than 5 min walk from the station. Voted Best New Brewery in Colorado 2020', map:'Cabin Creek Brewing Georgetown CO', rate:'cabin_creek' },
+      { es:'Guanella Pass Brewing — en el centro histórico, Double IPA premiada, pizza Detroit', en:'Guanella Pass Brewing — in the historic center, award-winning Double IPA, Detroit pizza', map:'Guanella Pass Brewing Georgetown CO' },
+    ]},
+    { icon:'🍽️', title:{es:'Cena en Casa',en:'Dinner at Home'}, items:[{es:'Tacos de carne 🌮',en:'Beef tacos 🌮'}] },
+  ]},
+
+  { label:{es:'Día 4 · Lunes 30',en:'Day 4 · Monday Jan 30'}, title:{es:'Copper Mountain ⛷️',en:'Copper Mountain ⛷️'}, blocks:[
+    { icon:'🗳️', title:{es:'Actividades en Copper — Voten',en:'Copper Mountain Activities — Vote'}, vote:true, items:[
+      { es:'Desayuno en casa — Breckenridge → Copper Mountain (1h)', en:'Breakfast at home — Breckenridge → Copper Mountain (1h)', map:'Copper Mountain Resort CO' },
+      { es:'🚡 Góndola Escénica — Acceso ilimitado a pie. $30/persona', en:'🚡 Scenic Gondola — Unlimited on-foot access. $30/person', vid:'gondola', map:'Copper Mountain Scenic Gondola CO' },
+      { es:'🛷 Tubing Hill — Sesiones 1hr, mínimo 36". $58.85/persona. 10am–6pm', en:'🛷 Tubing Hill — 1hr sessions, 36" min. $58.85/person. 10am–6pm', vid:'tubing', map:'Copper Mountain Tubing Hill CO', rate:'copper_tubing' },
+      { es:'🎢 Rocky Mountain Coaster — 9+ años y 52" para conducir. $35+$5/paseo. 11am–5pm', en:'🎢 Rocky Mountain Coaster — 9+ yrs and 52" to drive. $35+$5/ride. 11am–5pm', vid:'coaster', map:'Rocky Mountain Coaster Copper Mountain CO' },
+      { es:'🤸 The Barn — Trampolín 2hr. Solo 7+ años. $64/persona', en:'🤸 The Barn — 2hr trampoline. Ages 7+ only. $64/person', vid:'barn', map:'The Barn Trampoline Copper Mountain CO' },
+      { es:'❄️ Green Acres Snow Play & Sledding — Gratis. Traer trineo propio. Probablemente la única oportunidad de trineo del viaje', en:'❄️ Green Acres Snow Play & Sledding — Free. Bring your own sled. Likely our only sledding chance of the trip', vid:'green_acres', map:'Green Acres Copper Mountain CO' },
+    ]},
+    { icon:'🍺', title:{es:'Après Ski en Copper',en:'Après Ski at Copper'}, brew:true, items:[
+      { es:'High Rockies Whiskey Bar — 200+ whiskies y bourbons, 14 cervezas de barril', en:'High Rockies Whiskey Bar — 200+ whiskeys and bourbons, 14 draft beers', map:'High Rockies Whiskey Bar Copper Mountain CO' },
+      { es:"Ten Mile Tavern — bar clásico del resort, 17+ cervezas de Colorado, TVs por todos lados", en:"Ten Mile Tavern — resort classic, 17+ Colorado beers, TVs everywhere", map:'Ten Mile Tavern Copper Mountain CO' },
+      { es:"Mulligan's Irish Pub — pub irlandés, cervezas de Colorado y Guinness", en:"Mulligan's Irish Pub — Irish pub, Colorado beers and Guinness", map:"Mulligan's Irish Pub Copper Mountain CO" },
+    ]},
+    { icon:'🗳️', title:{es:'Tarde en Dillon — Voten',en:'Afternoon in Dillon — Vote'}, vote:true, items:[
+      { es:'Lago Dillon Reservoir — caminata en Dillon Marina Park. Gratis', en:'Dillon Reservoir — walk at Dillon Marina Park. Free', map:'Dillon Marina Park CO' },
+      { es:'🎳 Elevation Bowl — Boliche. Máx 5/carril. $55/hr · $50/hr adicional · $35/30min', en:'🎳 Elevation Bowl — Bowling. Max 5/lane. $55/hr · $50 add\'l hr · $35/30min', vid:'elevation_bowl', map:'Elevation Bowl Dillon CO' },
+      { es:'🏊 Silverthorne Rec Center — Piscina y gimnasio. Adulto $16 · Senior $14 · Niño $9', en:'🏊 Silverthorne Rec Center — Pool and gym. Adult $16 · Senior $14 · Youth $9', vid:'silverthorne_rec', map:'Silverthorne Recreation Center CO' },
+    ]},
+    { icon:'🍺', title:{es:'Cervecerías cerca del Lago Dillon',en:'Breweries near Lake Dillon'}, brew:true, items:[
+      { es:"Pug Ryan's Brewery — en la orilla del lago, terraza Tiki Bar, 15 taps, 22 medallas GABF", en:"Pug Ryan's Brewery — on the lake shore, Tiki Bar deck, 15 taps, 22 GABF medals", map:"Pug Ryan's Brewery Dillon CO", rate:'pug_ryans' },
+      { es:'Dillon Dam Brewery — brewpub enorme, ideal para grupos, menú completo', en:'Dillon Dam Brewery — huge brewpub, great for groups, full menu', map:'Dillon Dam Brewery Dillon CO' },
+    ]},
+    { icon:'🍽️', title:{es:'Cena en Casa',en:'Dinner at Home'}, items:[{es:'Pasta con pollo y salsa blanca 🍝',en:'Chicken pasta with white sauce 🍝'}] },
+  ]},
+
+  { label:{es:'Día 5 · Martes 31',en:'Day 5 · Tuesday Jan 31'}, title:{es:'Ski Loveland ⛷️',en:'Ski Loveland ⛷️'}, blocks:[
+    { icon:'🎿', title:{es:'Todo el Día',en:'All Day'}, items:[
+      { es:'Desayuno en casa', en:'Breakfast at home' },
+      { es:'Breckenridge → Loveland Ski Area (35min)', en:'Breckenridge → Loveland Ski Area (35min)', map:'Loveland Ski Area Georgetown CO' },
+      { es:'Clases de esquí — 10:00am a 3:30pm', en:'Ski lessons — 10:00am to 3:30pm' },
+    ]},
+    { icon:'🗳️', title:{es:'De Regreso por Frisco — Voten',en:'Back through Frisco — Vote'}, vote:true, items:[
+      { es:'🏔️ Clear Creek Canyon — vistas e hiking debajo del área de esquí. Gratis', en:'🏔️ Clear Creek Canyon — views and hiking below the ski area. Free', vid:'clear_creek', map:'Clear Creek Canyon CO' },
+      { es:'🏛️ Frisco Historic Park & Museum — edificios históricos en Main Street. Gratis', en:'🏛️ Frisco Historic Park & Museum — historic buildings on Main Street. Free', vid:'frisco_museum', map:'Frisco Historic Park Museum CO' },
+    ]},
+    { icon:'🥪', title:{es:'Almuerzo en Frisco',en:'Lunch in Frisco'}, items:[
+      { es:'Outer Range Brewing — IPAs premiadas, cocina Thai Bird Craft en el lugar', en:'Outer Range Brewing — award-winning IPAs, Bird Craft Thai kitchen on-site', map:'Outer Range Brewing Frisco CO', rate:'outer_range' },
+      { es:"Vinny's Euro American Restaurant — cocina europea, ambiente acogedor", en:"Vinny's Euro American Restaurant — European cuisine, cozy atmosphere", map:"Vinny's Euro American Restaurant Frisco CO" },
+    ]},
+    { icon:'🍺', title:{es:'Cervecerías en Frisco',en:'Breweries in Frisco'}, brew:true, items:[
+      { es:'Outer Range Brewing — la primera parada al entrar a Frisco desde Loveland. La mejor IPA brewery de Colorado', en:'Outer Range Brewing — first stop entering Frisco from Loveland. The best IPA brewery in Colorado', map:'Outer Range Brewing Frisco CO', rate:'outer_range' },
+      { es:'Highside Brewing — Main Street, terraza en el techo, 15 taps', en:'Highside Brewing — Main Street, rooftop deck, 15 taps', map:'Highside Brewing Frisco CO' },
+    ]},
+    { icon:'🍽️', title:{es:'Cena en Casa',en:'Dinner at Home'}, items:[{es:'Bowl de carne molida y camote 🍠',en:'Ground beef and sweet potato bowl 🍠'}] },
+  ]},
+
+  { label:{es:'Día 6 · Miércoles 1',en:'Day 6 · Wednesday Feb 1'}, title:{es:'Día de Nieve ❄️',en:'Snow Day ❄️'}, blocks:[
+    { icon:'🗳️', title:{es:'Actividades en Breckenridge — Voten',en:'Breckenridge Activities — Vote'}, vote:true, items:[
+      { es:'🛷 Carter Park Sledding Hill — Gratis. ⚠️ Probablemente sin nieve', en:'🛷 Carter Park Sledding Hill — Free. ⚠️ Likely no snow', vid:'carter_park', map:'Carter Park Breckenridge CO' },
+      { es:'⛸️ Stephen C. West Ice Arena — Cubierto 10:30am–12pm · Exterior 1:15pm–2:45pm. Adulto $13 · Niño $10 · Patines $7', en:'⛸️ Stephen C. West Ice Arena — Indoor 10:30am–12pm · Outdoor 1:15pm–2:45pm. Adult $13 · Youth $10 · Rental $7', vid:'breck_ice_arena', map:'Stephen C West Ice Arena Breckenridge CO', rate:'breck_ice_arena_r' },
+      { es:'🏊 Breckenridge Recreation Center — Piscina cubierta. Adulto $20 · Niño $10 · Toalla $3', en:'🏊 Breckenridge Recreation Center — Indoor pool. Adult $20 · Youth $10 · Towel $3', vid:'breck_rec', map:'Breckenridge Recreation Center CO' },
+    ]},
+    { icon:'🥪', title:{es:'Almuerzo en Breckenridge',en:'Lunch in Breckenridge'}, items:[
+      { es:'Flip Side Breckenridge — mejores hamburguesas del pueblo', en:'Flip Side Breckenridge — best burgers in town', map:'Flip Side Breckenridge CO', rate:'flip_side' },
+      { es:'Empire Burger — 20 salsas caseras, milkshakes para los niños', en:'Empire Burger — 20 house-made sauces, milkshakes for the kids', map:'Empire Burger Breckenridge CO', rate:'empire_burger' },
+    ]},
+    { icon:'🍫', title:{es:'Merienda',en:'Snack'}, items:[{es:'Chocolate caliente en Higgles Ice Cream 🍫',en:'Hot chocolate at Higgles Ice Cream 🍫', map:'Higgles Ice Cream Breckenridge CO'}] },
+    { icon:'🍺', title:{es:'Cervecerías en Breckenridge',en:'Breweries in Breckenridge'}, brew:true, items:[
+      { es:'Broken Compass Brewing — más cercano al Airbnb, trivia nights, música en vivo', en:'Broken Compass Brewing — closest to the Airbnb, trivia nights, live music', map:'Broken Compass Brewing Breckenridge CO', rate:'broken_compass' },
+      { es:'The Chalet — cocktail lounge con DJ, ideal de noche', en:'The Chalet — cocktail lounge with DJ, ideal at night', map:'The Chalet Breckenridge CO' },
+      { es:'Gold Pan Saloon — desde 1860, música en vivo, pista de baile', en:'Gold Pan Saloon — since 1860, live music, dance floor', map:'Gold Pan Saloon Breckenridge CO' },
+    ]},
+    { icon:'🍽️', title:{es:'Cena — Sorpresa 🤫',en:'Dinner — Surprise 🤫'}, treat:true, items:[
+      { es:'Mi Casa Mexican Restaurant & Cantina — ¡sorpresa! Chips y salsa caseros al llegar, tacos, margaritas y vistas a la montaña. Va por nuestra cuenta.', en:'Mi Casa Mexican Restaurant & Cantina — surprise! Homemade chips and salsa on arrival, tacos, margaritas and mountain views. Our treat.', map:'Mi Casa Mexican Restaurant Breckenridge CO', rate:'mi_casa' },
+    ]},
+  ]},
+
+  { label:{es:'Día 7 · Jueves 2',en:'Day 7 · Thursday Feb 2'}, title:{es:'Ski Loveland — Último Día ⛷️',en:'Ski Loveland — Last Day ⛷️'}, blocks:[
+    { icon:'🎿', title:{es:'Todo el Día',en:'All Day'}, items:[
+      { es:'Desayuno en casa', en:'Breakfast at home' },
+      { es:'Breckenridge → Loveland Ski Area (35min)', en:'Breckenridge → Loveland Ski Area (35min)', map:'Loveland Ski Area Georgetown CO' },
+      { es:'Clases de esquí — 10:00am a 3:30pm', en:'Ski lessons — 10:00am to 3:30pm' },
+    ]},
+    { icon:'🗳️', title:{es:'Tarde — Dillon / Silverthorne — Voten',en:'Afternoon — Dillon / Silverthorne — Vote'}, vote:true, items:[
+      { es:'🏔️ Clear Creek Canyon — vistas e hiking. Gratis', en:'🏔️ Clear Creek Canyon — views and hiking. Free', vid:'clear_creek_thu', map:'Clear Creek Canyon CO' },
+      { es:'⛏️ Capitol Prize Gold Mine Tour — 60 min. 11am · 1pm. Adulto $30 · Niño $20', en:'⛏️ Capitol Prize Gold Mine Tour — 60 min. 11am · 1pm. Adult $30 · Child $20', vid:'gold_mine_thu', map:'Capitol Prize Gold Mine Georgetown CO', rate:'gold_mine_r' },
+      { es:'🎳 Elevation Bowl — Boliche. Máx 5/carril. $55/hr · $50/hr adicional', en:'🎳 Elevation Bowl — Bowling. Max 5/lane. $55/hr · $50 add\'l hr', vid:'elevation_bowl_thu', map:'Elevation Bowl Dillon CO' },
+      { es:'🛝 Rainbow Park — Área de juegos en Silverthorne. Gratis', en:'🛝 Rainbow Park — Playground in Silverthorne. Free', vid:'rainbow_park', map:'Rainbow Park Silverthorne CO' },
+    ]},
+    { icon:'🍺', title:{es:'Cervecerías — Regreso desde Loveland',en:'Breweries — Coming Back from Loveland'}, brew:true, items:[
+      { es:"Pug Ryan's Brewery (Dillon) — primera cervecería visible desde I-70, terraza Tiki Bar en el lago, 15 taps", en:"Pug Ryan's Brewery (Dillon) — first brewery from I-70, Tiki Bar deck on the lake, 15 taps", map:"Pug Ryan's Brewery Dillon CO", rate:'pug_ryans' },
+      { es:"Dillon Dam Brewery — brewpub enorme, ideal para grupos, menú completo", en:"Dillon Dam Brewery — huge brewpub, great for groups, full menu", map:'Dillon Dam Brewery Dillon CO' },
+    ]},
+    { icon:'🍽️', title:{es:'Cena Especial del Viaje',en:'Special Trip Dinner'}, items:[
+      { es:'Hearthstone Restaurant — casa histórica victoriana, vistas al resort', en:'Hearthstone Restaurant — historic Victorian house, resort views', map:'Hearthstone Restaurant Breckenridge CO' },
+      { es:'Briar Rose Chophouse — ambiente elegante, cócteles de autor, carne madurada', en:'Briar Rose Chophouse — elegant atmosphere, craft cocktails, aged beef', map:'Briar Rose Chophouse Breckenridge CO' },
+      { es:'Blue River Bistro — cocina americana contemporánea, happy hour legendario', en:'Blue River Bistro — contemporary American cuisine, legendary happy hour', map:'Blue River Bistro Breckenridge CO' },
+    ]},
+  ]},
+
+  { label:{es:'Día 8 · Viernes 3',en:'Day 8 · Friday Feb 3'}, title:{es:'Denver & Vuelo a Casa 🏙️',en:'Denver & Fly Home 🏙️'}, blocks:[
+    { icon:'🏠', title:{es:'Mañana',en:'Morning'}, items:[
+      { es:'Desayuno en casa', en:'Breakfast at home' },
+      { es:'10:00am — Check-out', en:'10:00am — Check-out' },
+      { es:'Casa → Denver (1h45)', en:'House → Denver (1h45)' },
+    ]},
+    { icon:'🍔', title:{es:'Almuerzo en Denver',en:'Lunch in Denver'}, items:[
+      { es:'Cherry Cricket — hamburguesas legendarias, ícono de Denver', en:'Cherry Cricket — legendary burgers, Denver icon', map:'Cherry Cricket Denver CO', rate:'cherry_cricket' },
+    ]},
+    { icon:'🍺', title:{es:'Almuerzo — FlyteCo Tower 🎳',en:'Lunch — FlyteCo Tower 🎳'}, items:[
+      { es:'Cervecería en la torre de control de Stapleton. Boliche, axe throwing, mini golf, arcade, kids menu. Happy hour viernes 3–6pm', en:'Brewery in the former Stapleton control tower. Bowling, axe throwing, mini golf, arcade, kids menu. Friday happy hour 3–6pm', map:'FlyteCo Tower Denver CO', rate:'flyteco' },
+    ]},
+    { icon:'🗳️', title:{es:'Actividades en Denver — Voten',en:'Denver Activities — Vote'}, vote:true, items:[
+      { es:'🐟 Downtown Aquarium — 9am–5pm. Adulto $30 · Niño $24 · Familia ~$108', en:'🐟 Downtown Aquarium — 9am–5pm. Adult $30 · Child $24 · Family ~$108', vid:'aquarium', map:'Downtown Aquarium Denver CO', rate:'aquarium_r' },
+      { es:'🌳 City Park — lago, senderos, zoo y museo. Parque gratis', en:'🌳 City Park — lake, trails, zoo and museum. Park free', vid:'city_park', map:'City Park Denver CO' },
+      { es:'🦁 Denver Zoo — 9am–4pm. Adulto $26 · Senior $23 · Niño $19 · Familia ~$90', en:'🦁 Denver Zoo — 9am–4pm. Adult $26 · Senior $23 · Youth $19 · Family ~$90', vid:'denver_zoo', map:'Denver Zoo CO' },
+      { es:'🦕 Museum of Nature & Science — 9am–5pm. Adulto $26 · Senior $23 · Niño $21 · Familia ~$94', en:'🦕 Museum of Nature & Science — 9am–5pm. Adult $26 · Senior $23 · Youth $21 · Family ~$94', vid:'denver_museum', map:'Denver Museum of Nature and Science CO' },
+    ]},
+    { icon:'🍺', title:{es:'Cervecerías en Denver',en:'Denver Breweries'}, brew:true, items:[
+      { es:'FlyteCo Tower (Central Park) — actividades + cervecería en la misma torre', en:'FlyteCo Tower (Central Park) — activities + brewery in the same tower', map:'FlyteCo Tower Denver CO', rate:'flyteco' },
+      { es:"Wynkoop Brewing (LoDo) — primera cervecería de Colorado (1988), salón de billar, junto a Union Station", en:"Wynkoop Brewing (LoDo) — Colorado's first brewery (1988), billiards, next to Union Station", map:'Wynkoop Brewing Denver CO' },
+    ]},
+    { icon:'🎂', title:{es:'Cena de Cumpleaños de Esteban 🎉',en:"Esteban's Birthday Dinner 🎉"}, bday:true, items:[
+      { es:'Happy Camper (LoHi) — bolas de disco, luces de neón, fogatas y trailers dentro del restaurante. Smash burgers, pizzas creativas, cócteles y cerveza artesanal. Conocidos por hacer los cumpleaños algo especial 🎂', en:'Happy Camper (LoHi) — disco balls, neon lights, fire pits and trailers inside the restaurant. Smash burgers, creative pizzas, cocktails and craft beer. Known for making birthdays something special 🎂', map:'Happy Camper LoHi Denver CO', rate:'happy_camper_den' },
+    ]},
+    { icon:'✈️', title:{es:'Noche',en:'Night'}, items:[{es:'Vuelo a casa 🏠',en:'Fly home 🏠'}] },
+  ]},
+];
+
+// ── VOTING ACTIVITIES (for vote tab) ──────────────────────────────────────────
+const VOTE_DAYS = [
+  { id:'fri_b', day:{es:'Viernes 27 · Desayuno en Denver',en:'Friday Jan 27 · Breakfast in Denver'}, acts:[
+    { id:'banh_butter', e:'🥐', n:{es:'Bánh & Butter Bakery Café',en:'Bánh & Butter Bakery Café'}, d:{es:'Croissant egg, ham & cheese con aioli de ajo. Votado mejor breakfast sandwich de Denver 2025. En Aurora, justo saliendo del aeropuerto.',en:'Everything croissant, ham, egg & cheese and garlic aioli. Voted Best Breakfast Sandwich in Denver 2025. In Aurora, right near the airport.'}, p:{es:'~$11–15/persona',en:'~$11–15/person'}, map:'Bánh and Butter Bakery Café Aurora CO' },
+    { id:'snooze', e:'🥞', n:{es:'Snooze A.M. Eatery',en:'Snooze A.M. Eatery'}, d:{es:'El brunch más famoso de Denver. Pancakes creativos de temporada, bloody marys.',en:"Denver's most famous brunch spot. Creative seasonal pancakes, bloody marys."}, p:{es:'~$15–20/persona',en:'~$15–20/person'}, map:'Snooze AM Eatery Denver CO' },
+    { id:'sams_no3', e:'🍳', n:{es:"Sam's No. 3",en:"Sam's No. 3"}, d:{es:'Diner clásico americano desde 1927. 100+ platillos. Perfecto para grupos grandes.',en:'Classic American diner since 1927. 100+ dishes. Perfect for large groups.'}, p:{es:'~$10–15/persona',en:'~$10–15/person'}, map:"Sam's No 3 Denver CO" },
+    { id:'denver_biscuit', e:'🧇', n:{es:'Denver Biscuit Company',en:'Denver Biscuit Company'}, d:{es:'Famosos por sus biscuits gigantes con huevo, tocino y gravy. Una institución.',en:'Famous for giant biscuits with egg, bacon and gravy. A Denver institution.'}, p:{es:'~$12–16/persona',en:'~$12–16/person'}, map:'Denver Biscuit Company CO' },
+  ]},
+  { id:'sun', day:{es:'Domingo 29 · Georgetown',en:'Sunday Jan 29 · Georgetown'}, acts:[
+    { id:'geo_railroad', e:'🐰', n:{es:'Georgetown Loop Railroad — Bunny Train',en:'Georgetown Loop Railroad — Bunny Train'}, d:{es:'Tren histórico con tema de Pascua. Cada niño recibe canasta de goodies. Sin carriolas.',en:'Historic Easter-themed train. Each child receives a goodie basket. No strollers.'}, t:'11:25am · 1:00pm · 2:25pm', p:{es:'Adulto $39.22 · Niño $33.92',en:'Adult $39.22 · Child $33.92'}, map:'Georgetown Loop Railroad Georgetown CO' },
+    { id:'gold_mine', e:'⛏️', n:{es:'Capitol Prize Gold Mine Tour',en:'Capitol Prize Gold Mine Tour'}, d:{es:'Tour 60 min en mina activa. También el jueves.',en:'60-min tour of an active mine. Also Thursday.'}, t:'11:00am · 1:00pm', p:{es:'Adulto $30 · Niño (4+) $20',en:'Adult $30 · Child (4+) $20'}, note:{es:'⚠️ Cerrado lunes y martes',en:'⚠️ Closed Mon & Tue'}, map:'Capitol Prize Gold Mine Georgetown CO' },
+    { id:'city_park_sun', e:'🌳', n:{es:'City Park Denver',en:'City Park Denver'}, d:{es:'Lago, senderos y área de juegos.',en:'Lake, trails and playground.'}, p:{es:'Gratis',en:'Free'}, map:'City Park Denver CO' },
+  ]},
+  { id:'mon', day:{es:'Lunes 30 · Copper Mountain & Dillon',en:'Monday Jan 30 · Copper Mountain & Dillon'}, acts:[
+    { id:'gondola', e:'🚡', n:{es:'Góndola Escénica',en:'Scenic Gondola'}, d:{es:'Acceso ilimitado a pie todo el día. Vistas panorámicas.',en:'Unlimited all-day on-foot access. Panoramic views.'}, p:{es:'$30/persona',en:'$30/person'}, map:'Copper Mountain Scenic Gondola CO' },
+    { id:'tubing', e:'🛷', n:{es:'Tubing Hill — Copper Mountain',en:'Tubing Hill — Copper Mountain'}, d:{es:'Sesiones 1hr. Mínimo 36". Compra online. 10am–6pm.',en:'1hr sessions. 36" min. Buy online. 10am–6pm.'}, p:{es:'$58.85/persona',en:'$58.85/person'}, map:'Copper Mountain Tubing Hill CO' },
+    { id:'coaster', e:'🎢', n:{es:'Rocky Mountain Coaster',en:'Rocky Mountain Coaster'}, d:{es:'9+ años y 52" para conducir. Niño pasajero gratis (3–8 años). 11am–5pm.',en:'9+ yrs and 52" to drive. Free child passenger (3–8 yrs). 11am–5pm.'}, p:{es:'$35+$5/paseo',en:'$35+$5/ride'}, map:'Rocky Mountain Coaster Copper Mountain CO' },
+    { id:'barn', e:'🤸', n:{es:'The Barn — Trampolín',en:'The Barn — Trampoline'}, d:{es:'2hr. Solo 7+ años.',en:'2hr. Ages 7+ only.'}, p:{es:'$64/persona',en:'$64/person'}, map:'The Barn Trampoline Copper Mountain CO' },
+    { id:'green_acres', e:'❄️', n:{es:'Green Acres Snow Play & Sledding',en:'Green Acres Snow Play & Sledding'}, d:{es:'Gratis. Traer trineo propio. Probablemente la única oportunidad de trineo del viaje.',en:'Free. Bring your own sled. Likely our only sledding chance of the trip.'}, p:{es:'Gratis',en:'Free'}, map:'Green Acres Copper Mountain CO' },
+    { id:'elevation_bowl', e:'🎳', n:{es:'Elevation Bowl — Boliche',en:'Elevation Bowl — Bowling'}, d:{es:'Cerca del lago Dillon. Máx 5/carril.',en:'Near Lake Dillon. Max 5/lane.'}, p:{es:'$55/hr · $50/hr adicional · $35/30min',en:"$55/hr · $50 add'l hr · $35/30min"}, map:'Elevation Bowl Dillon CO' },
+    { id:'silverthorne_rec', e:'🏊', n:{es:'Silverthorne Rec Center',en:'Silverthorne Rec Center'}, d:{es:'Piscina y gimnasio.',en:'Pool and gym.'}, p:{es:'Adulto $16 · Senior $14 · Niño $9',en:'Adult $16 · Senior $14 · Youth $9'}, map:'Silverthorne Recreation Center CO' },
+  ]},
+  { id:'tue', day:{es:'Martes 31 · Ski Loveland',en:'Tuesday Jan 31 · Ski Loveland'}, acts:[
+    { id:'clear_creek', e:'🏔️', n:{es:'Clear Creek Canyon',en:'Clear Creek Canyon'}, d:{es:'Vistas espectaculares y hiking debajo del área de esquí.',en:'Spectacular views and hiking below the ski area.'}, p:{es:'Gratis',en:'Free'}, map:'Clear Creek Canyon CO' },
+    { id:'frisco_museum', e:'🏛️', n:{es:'Frisco Historic Park & Museum',en:'Frisco Historic Park & Museum'}, d:{es:'Edificios históricos del s. XIX en Main Street, Frisco.',en:'19th century buildings on Main Street, Frisco.'}, p:{es:'Gratis',en:'Free'}, map:'Frisco Historic Park Museum CO' },
+  ]},
+  { id:'wed', day:{es:'Miércoles 1 · Breckenridge',en:'Wednesday Feb 1 · Breckenridge'}, acts:[
+    { id:'carter_park', e:'🛷', n:{es:'Carter Park Sledding Hill',en:'Carter Park Sledding Hill'}, d:{es:'Colina de trineo gratuita.',en:'Free sledding hill.'}, p:{es:'Gratis',en:'Free'}, note:{es:'⚠️ Probablemente sin nieve',en:'⚠️ Likely no snow'}, map:'Carter Park Breckenridge CO' },
+    { id:'breck_ice_arena', e:'⛸️', n:{es:'Stephen C. West Ice Arena',en:'Stephen C. West Ice Arena'}, d:{es:'Cubierto 10:30am–12pm · Exterior 1:15pm–2:45pm. Cerca del Troll de Isak Heartstone.',en:'Indoor 10:30am–12pm · Outdoor 1:15pm–2:45pm. Near the Isak Heartstone Troll.'}, p:{es:'Adulto $13 · Niño $10 · Patines $7 · Familia ~$74',en:'Adult $13 · Youth $10 · Rental $7 · Family ~$74'}, map:'Stephen C West Ice Arena Breckenridge CO' },
+    { id:'breck_rec', e:'🏊', n:{es:'Breckenridge Rec Center',en:'Breckenridge Rec Center'}, d:{es:'Piscina cubierta.',en:'Indoor pool.'}, p:{es:'Adulto $20 · Niño $10 · Familia ~$72',en:'Adult $20 · Youth $10 · Family ~$72'}, map:'Breckenridge Recreation Center CO' },
+  ]},
+  { id:'thu', day:{es:'Jueves 2 · Ski Loveland & Más',en:'Thursday Feb 2 · Ski Loveland & More'}, acts:[
+    { id:'clear_creek_thu', e:'🏔️', n:{es:'Clear Creek Canyon',en:'Clear Creek Canyon'}, d:{es:'Vistas e hiking debajo del área de esquí.',en:'Views and hiking below the ski area.'}, p:{es:'Gratis',en:'Free'}, map:'Clear Creek Canyon CO' },
+    { id:'gold_mine_thu', e:'⛏️', n:{es:'Capitol Prize Gold Mine Tour',en:'Capitol Prize Gold Mine Tour'}, d:{es:'Tour 60 min en mina activa.',en:'60-min active mine tour.'}, t:'11:00am · 1:00pm', p:{es:'Adulto $30 · Niño $20',en:'Adult $30 · Child $20'}, map:'Capitol Prize Gold Mine Georgetown CO' },
+    { id:'elevation_bowl_thu', e:'🎳', n:{es:'Elevation Bowl — Boliche',en:'Elevation Bowl — Bowling'}, d:{es:'Cerca del lago Dillon.',en:'Near Lake Dillon.'}, p:{es:'$55/hr · $50/hr adicional',en:"$55/hr · $50 add'l hr"}, map:'Elevation Bowl Dillon CO' },
+    { id:'rainbow_park', e:'🛝', n:{es:'Rainbow Park Silverthorne',en:'Rainbow Park Silverthorne'}, d:{es:'Parque con área de juegos.',en:'Park with playground.'}, p:{es:'Gratis',en:'Free'}, map:'Rainbow Park Silverthorne CO' },
+  ]},
+  { id:'fri_d', day:{es:'Viernes 3 · Denver',en:'Friday Feb 3 · Denver'}, acts:[
+    { id:'aquarium', e:'🐟', n:{es:'Downtown Aquarium Denver',en:'Downtown Aquarium Denver'}, d:{es:'Tiburones, rayas y experiencias interactivas. 9am–5pm.',en:'Sharks, rays and interactive experiences. 9am–5pm.'}, t:'9:00am – 5:00pm', p:{es:'Adulto $30 · Niño $24 · Familia ~$108',en:'Adult $30 · Child $24 · Family ~$108'}, map:'Downtown Aquarium Denver CO' },
+    { id:'flyteco_v', e:'🍺', n:{es:'FlyteCo Tower',en:'FlyteCo Tower'}, d:{es:'Boliche, axe throwing, mini golf, arcade. Kids menu. Happy hour viernes 3–6pm.',en:'Bowling, axe throwing, mini golf, arcade. Kids menu. Friday happy hour 3–6pm.'}, p:{es:'Axe throwing $24/p · Dardos $15/p · Golf simulator $60/hr',en:'Axe throwing $24/p · Darts $15/p · Golf simulator $60/hr'}, map:'FlyteCo Tower Denver CO' },
+    { id:'city_park', e:'🌳', n:{es:'City Park Denver',en:'City Park Denver'}, d:{es:'Lago, senderos, zoo y museo.',en:'Lake, trails, zoo and museum.'}, p:{es:'Parque gratis',en:'Park free'}, map:'City Park Denver CO' },
+    { id:'denver_zoo', e:'🦁', n:{es:'Denver Zoo',en:'Denver Zoo'}, d:{es:'En City Park. 9am–4pm.',en:'In City Park. 9am–4pm.'}, t:'9am–4pm', p:{es:'Adulto $26 · Senior $23 · Niño $19 · Familia ~$90',en:'Adult $26 · Senior $23 · Youth $19 · Family ~$90'}, map:'Denver Zoo CO' },
+    { id:'denver_museum', e:'🦕', n:{es:'Museum of Nature & Science',en:'Museum of Nature & Science'}, d:{es:'Museo de historia natural. 9am–5pm.',en:'Natural history museum. 9am–5pm.'}, t:'9am–5pm', p:{es:'Adulto $26 · Senior $23 · Niño $21 · Familia ~$94',en:'Adult $26 · Senior $23 · Youth $21 · Family ~$94'}, map:'Denver Museum of Nature and Science CO' },
+  ]},
+];
+
+// ── BUILD ITINERARY ────────────────────────────────────────────────────────────
+function t(obj) { return typeof obj==='string' ? obj : (obj?.[currentLang] ?? obj?.es ?? ''); }
+
+function buildItin() {
+  const l = currentLang;
+  let html = '';
+  ITIN.forEach(day => {
+    html += `<div class="day-card"><div class="day-dot"></div>
+      <p class="day-label">${t(day.label)}</p>
+      <h2 class="day-title">${t(day.title)}</h2>`;
+    day.blocks.forEach(b => {
+      const cls = b.brew?'brew':b.treat?'treat':b.bday?'birthday':b.vote?'vote-block':'';
+      const dark = !!cls;
+      html += `<div class="block ${cls}"><div class="block-header"><span class="block-icon">${b.icon}</span><span class="block-title">${t(b.title)}</span></div><ul style="list-style:none">`;
+      b.items.forEach(item => {
+        const txt = t(item);
+        const ml = item.map ? mapLink(item.map, l==='es'?'Abrir mapa':'Open map', dark) : '';
+        const vb = item.vid ? `<div class="vote-wrap">${voteBtn(item.vid, dark)}</div>` : '';
+        const rb = item.rate ? `<button class="show-rating-btn" onclick="toggleRating('${item.rate}',this)">${l==='es'?'⭐ Calificar':'⭐ Rate'}</button>` : '';
+        html += `<li class="item-row"><span class="item-dash">—</span><span class="item-text">${txt}${rb?'<br>'+rb:''}</span>${ml}${vb}</li>`;
+        if (item.rate) html += `<li style="list-style:none;padding:0 0 4px 16px" id="rating-container-${item.rate}">${ratingWidget(item.rate, txt.replace(/[🎂🍺🍕🏔️🚂🎿🛍️🏠⛪🔥🍽️⛸️🏊🛷🧇🥞🥐🍳🤸🚡🎢🐰⛏️🌳🎳🐟🦁🦕✈️❄️🍫☕🛝🏁🏛️🏒🌄]*$/g,'').trim())}</li>`;
+      });
+      html += `</ul></div>`;
+    });
+    html += `</div>`;
+  });
+  document.getElementById('tab-itin-content').innerHTML = html;
+  // re-render all rating sections
+  document.querySelectorAll('[class^="rating-section-"]').forEach(el => {
+    const id = el.className.replace('rating-section-','');
+    renderRatingSection(el, id);
+  });
+}
+
+window.toggleRating = function(id, btn) {
+  const container = document.getElementById(`rating-container-${id}`);
+  if (!container) return;
+  const rs = container.querySelector(`.rating-section-${id}`);
+  if (!rs) return;
+  const hidden = rs.style.display === 'none' || !rs.style.display;
+  // Check if already rendered
+  if (rs.innerHTML === '') renderRatingSection(rs, id);
+  rs.style.display = hidden ? '' : 'none';
+  btn.textContent = hidden ? (currentLang==='es'?'▲ Ocultar':'▲ Hide') : (currentLang==='es'?'⭐ Calificar':'⭐ Rate');
+};
+
+// ── BUILD VOTE TAB ─────────────────────────────────────────────────────────────
+function buildVote() {
+  const l = currentLang;
+  let html = `<div style="margin:24px 0 8px;padding:14px 18px;background:white;border-radius:12px;border-left:3px solid var(--gold);box-shadow:0 1px 4px rgba(0,0,0,.06);font-size:13px;color:#555;line-height:1.6">${l==='es'?'👇 Voten por las actividades que quieren hacer. Los votos se sincronizan en tiempo real para toda la familia.':'👇 Vote for the activities you want to do. Votes sync in real time for the whole family.'}</div>`;
+  VOTE_DAYS.forEach(day => {
+    html += `<div style="margin-top:36px"><div style="border-left:3px solid var(--mist);padding-left:20px;margin-bottom:14px;position:relative"><div style="position:absolute;left:-8px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--gold);border:2px solid var(--snow);box-shadow:0 0 0 2px var(--gold)"></div><p style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--rust);font-weight:500;font-family:'DM Sans',sans-serif">${t(day.day)}</p></div>`;
+    day.acts.forEach(act => {
+      html += `<div class="act-card"><div class="act-top"><div style="flex:1"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px"><span style="font-size:17px">${act.e}</span><span class="act-name">${t(act.n)}</span>${act.map?`<a class="map-link" href="${mapsUrl(act.map)}" target="_blank">📍 ${l==='es'?'Mapa':'Map'}</a>`:''}</div><p class="act-desc">${t(act.d)}</p><div class="act-meta">${act.t?`<span class="act-time">🕐 ${act.t}</span>`:''}<span class="act-price">💵 ${t(act.p)}</span></div>${act.note?`<p class="act-note">${t(act.note)}</p>`:''}</div><div style="flex-shrink:0;padding-top:2px">${voteBtn(act.id)}</div></div></div>`;
+    });
+    html += `</div>`;
+  });
+  document.getElementById('tab-vote-content').innerHTML = html;
+}
+
+// ── BUILD LEADERBOARD ──────────────────────────────────────────────────────────
+function buildRank() {
+  const l = currentLang;
+  const allRated = RATABLES.filter(r => ratingData[r.id] && Object.keys(ratingData[r.id]).length > 0);
+
+  if (!allRated.length) {
+    document.getElementById('tab-rank-content').innerHTML = `<div class="empty-lb" style="margin-top:40px">${l==='es'?'Aún no hay calificaciones. ¡Visiten los lugares y califíquenlos!':'No ratings yet. Visit the places and rate them!'}</div>`;
+    return;
+  }
+
+  // Group by category
+  const cats = {};
+  allRated.forEach(r => {
+    const d = ratingData[r.id];
+    const reviews = Object.values(d);
+    const avg = reviews.reduce((s,rv)=>s+(rv.stars||0),0)/reviews.length;
+    const topComment = reviews.sort((a,b)=>(b.stars||0)-(a.stars||0))[0]?.comment;
+    const catName = t(r.cat);
+    if (!cats[catName]) cats[catName] = [];
+    cats[catName].push({ ...r, avg, count:reviews.length, topComment });
+  });
+
+  let html = `<div style="margin-top:24px">`;
+  Object.entries(cats).forEach(([cat, places]) => {
+    places.sort((a,b)=>b.avg-a.avg);
+    html += `<div class="lb-section"><p class="lb-title">${cat}</p>`;
+    places.forEach((p,i) => {
+      const rankCls = i===0?'top1':i===1?'top2':i===2?'top3':'';
+      const stars = '★'.repeat(Math.round(p.avg))+'☆'.repeat(5-Math.round(p.avg));
+      html += `<div class="lb-card">
+        <div class="lb-rank ${rankCls}">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div>
+        <div class="lb-info">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="lb-name">${t(p.name)}</span>
+            ${p.map?`<a class="map-link" href="${mapsUrl(p.map)}" target="_blank">📍 ${l==='es'?'Mapa':'Map'}</a>`:''}
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:2px">
+            <span class="lb-stars">${stars}</span>
+            <strong style="font-size:14px">${p.avg.toFixed(1)}</strong>
+            <span class="lb-count">(${p.count} ${l==='es'?'reseña':'review'}${p.count!==1?'s':''})</span>
+          </div>
+          ${p.topComment?`<p class="lb-top-comment">"${p.topComment}"</p>`:''}
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  html += `</div>`;
+  document.getElementById('tab-rank-content').innerHTML = html;
+}
+
+// ── INIT ───────────────────────────────────────────────────────────────────────
+// Listen to all ratings on load
+RATABLES.forEach(r => listenRatings(r.id));
+
+buildItin();
+buildVote();
+buildRank();
+</script>
+</body>
+</html>
